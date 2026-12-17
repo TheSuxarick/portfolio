@@ -66,6 +66,28 @@ const projectsData = [
         links: []
     },
     {
+        id: 104,
+        featured: true,
+        category: "devops",
+        badgeEn: "Personal · 24/7 Home Cloud & AI",
+        badgeRu: "Личный · 24/7 Облако и AI",
+        titleEn: "Self-Hosted Home Cloud, Autonomous AI Agent & Hybrid RAG",
+        titleRu: "Домашний Linux-сервер, автономный AI-агент и Hybrid RAG",
+        descEn: "Engineered a 24/7 Linux home server (CasaOS, 8+ TB storage) running Immich AI photo archive, a dynamic Markdown document portal, Syncthing sync, 4-camera HiWatch/Hikvision NVR, and automated AES-256 backups (3 disks + Google Drive + Telegram). Secured via Tailscale zero-trust mesh, personal Exit Node VPN, and allowlisted MCP gateways over Tailscale Funnel. Powered by a proactive CLI AI agent with scheduled IMAP/Obsidian monitoring, TTS voice alerts to headphones via Telegram/MacroDroid, and a native Qdrant (1024d multilingual-e5-large) + SQLite FTS5 Hybrid RRF memory engine.",
+        descRu: "Спроектировал домашний Linux-сервер 24/7 (CasaOS, 8+ ТБ): фотоархив Immich с AI-поиском, динамический веб-портал документов из Markdown, синхронизацию Syncthing, 4-камерный NVR HiWatch/Hikvision и автоматические AES-256 бэкапы (3 диска + Google Drive + Telegram). Доступ защищён через Tailscale mesh, личный Exit Node VPN и изолированные MCP-шлюзы по Tailscale Funnel. На сервере работает проактивный CLI AI-агент с мониторингом 3 почтовых ящиков и Obsidian, голосовыми TTS-оповещениями в наушники (Telegram/MacroDroid) и гибридной памятью Qdrant (1024d multilingual-e5-large) + SQLite FTS5 (RRF).",
+        metrics: [
+            { value: "8+ TB", labelEn: "Private Cloud & NVR", labelRu: "Облако и 4x NVR" },
+            { value: "14.7K+", labelEn: "Hybrid RAG Chunks", labelRu: "Чанков Hybrid RAG" },
+            { value: "AES-256", labelEn: "3-2-1 Auto Backups", labelRu: "3-2-1 Автобэкапы" },
+            { value: "24/7", labelEn: "Voice AI Agent + MCP", labelRu: "Голосовой агент + MCP" }
+        ],
+        ndaNoteEn: "Self-Hosted · Zero-Trust Tailscale Infrastructure",
+        ndaNoteRu: "Self-Hosted · Zero-Trust инфраструктура Tailscale",
+        media: [],
+        tech: ["Linux", "Tailscale", "Qdrant", "SQLite FTS5", "Hybrid RAG", "MCP", "Immich", "HiWatch NVR", "Python", "AES-256"],
+        links: []
+    },
+    {
         id: 3,
         featured: true,
         category: "ai",
