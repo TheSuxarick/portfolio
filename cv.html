@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsen Kenesbayev — Curriculum Vitae</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', 'Liberation Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #141716;
+            color: #161817;
+            line-height: 1.4;
+            font-size: 9.3pt;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .toolbar {
+            max-width: 210mm;
+            margin: 18px auto 12px;
+            padding: 10px 16px;
+            background: #1b1f1e;
+            border: 1px solid #2c3330;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #e6eae8;
+            font-size: 13px;
+        }
+        .toolbar-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 7px;
+            font-weight: 600;
+            font-size: 12.5px;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: #38b882;
+            color: #0b1410;
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #d6dcd9;
+            border-color: #363e3a;
+        }
+        .page {
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto 28px;
+            background: #ffffff;
+            padding: 12.5mm 15mm 10.5mm;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        a {
+            color: #165e41;
+            text-decoration: none;
+        }
+        .cv-header {
+            border-bottom: 1.5px solid #161817;
+            padding-bottom: 8px;
+            margin-bottom: 9px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+        }
+        .cv-name {
+            font-size: 20pt;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: #111312;
+        }
+        .cv-role {
+            font-size: 9.8pt;
+            font-weight: 600;
+            color: #1b7a54;
+            margin-top: 3px;
+        }
+        .cv-contact {
+            text-align: right;
+            font-size: 8.2pt;
+            color: #3b423e;
+            line-height: 1.48;
+        }
+        .cv-contact span.sep {
+            margin: 0 4px;
+            color: #9ba39e;
+        }
+        .section {
+            margin-bottom: 8.5px;
+        }
+        .section-title {
+            font-size: 8.4pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #111312;
+            border-bottom: 1px solid #d4d9d6;
+            padding-bottom: 2px;
+            margin-bottom: 5.5px;
+        }
+        .summary {
+            color: #2c312e;
+            font-size: 8.95pt;
+            line-height: 1.42;
+        }
+        .entry {
+            margin-bottom: 6.5px;
+        }
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+        .entry-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .entry-title {
+            font-weight: 700;
+            font-size: 9.4pt;
+            color: #111312;
+        }
+        .entry-org {
+            font-weight: 500;
+            color: #3b423e;
+        }
+        .entry-date {
+            font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
+            font-size: 7.9pt;
+            color: #525954;
+            white-space: nowrap;
+        }
+        ul.bullets {
+            margin-top: 2.5px;
+            padding-left: 14px;
+            color: #262b28;
+        }
+        ul.bullets li {
+            margin-bottom: 2px;
+            font-size: 8.8pt;
+            line-height: 1.38;
+        }
+        ul.bullets li:last-child {
+            margin-bottom: 0;
+        }
+        .skills-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .skills-table td {
+            padding: 2px 0;
+            vertical-align: top;
+            font-size: 8.75pt;
+            line-height: 1.38;
+        }
+        .skills-table td.cat {
+            width: 145px;
+            font-weight: 600;
+            color: #111312;
+            padding-right: 8px;
+        }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 14px;
+        }
+        .compact-list {
+            list-style: none;
+            padding: 0;
+        }
+        .compact-list li {
+            font-size: 8.55pt;
+            margin-bottom: 2.5px;
+            color: #262b28;
+            line-height: 1.36;
+        }
+        .gdpr {
+            font-size: 7.3pt;
+            color: #6b736e;
+            border-top: 1px solid #e4e8e6;
+            padding-top: 5px;
+            margin-top: 4px;
+            text-align: center;
+        }
+        @media print {
+            body {
+                background: #ffffff;
+            }
+            .toolbar {
+                display: none !important;
+            }
+            .page {
+                margin: 0;
+                box-shadow: none;
+                width: 210mm;
+                height: 297mm;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <span><strong>Arsen Kenesbayev</strong> — ATS-Friendly European CV (1 Page, A4)</span>
+        <div class="toolbar-actions">
+            <a href="index.html" class="btn btn-secondary">← Back to Portfolio</a>
+            <button onclick="window.print()" class="btn btn-primary">Print / Save PDF</button>
+        </div>
+    </div>
+
+    <div class="page">
+        <div>
+            <header class="cv-header">
+                <div>
+                    <h1 class="cv-name">ARSEN KENESBAYEV</h1>
+                    <div class="cv-role">Software, Automation &amp; AI Engineer · M.Sc. Human-Centered AI (UNIMI)</div>
+                </div>
+                <div class="cv-contact">
+                    <div>Milan, Italy <span class="sep">|</span> +7 707 446 6793 <span class="sep">|</span> <a href="mailto:arsen801777@gmail.com">arsen801777@gmail.com</a></div>
+                    <div>
+                        <a href="https://thesuxarick.github.io/portfolio/">thesuxarick.github.io/portfolio</a>
+                        <span class="sep">|</span>
+                        <a href="https://www.linkedin.com/in/arsen-kenesbayev/">linkedin.com/in/arsen-kenesbayev</a>
+                        <span class="sep">|</span>
+                        <a href="https://github.com/TheSuxarick">github.com/TheSuxarick</a>
+                    </div>
+                </div>
+            </header>
+
+            <section class="section">
+                <h2 class="section-title">Profile</h2>
+                <p class="summary">
+                    Software, Automation &amp; AI Engineer and M.Sc. Human-Centered AI student at the University of Milan. Proven production experience operating 63+ Python RPA bots, multi-server GitLab CI/CD pipelines, ELK/Grafana observability stacks, and RAG/LLM systems. Seeking a <strong>curricular internship (tirocinio curriculare)</strong> or <strong>part-time (20h/week)</strong> role in Milan across Python Backend, AI/RAG Engineering, Data Engineering, or DevOps/Automation.
+                </p>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Work Experience</h2>
+
+                <div class="entry">
+                    <div class="entry-head">
+                        <div><span class="entry-title">RPA Support &amp; Automation Engineer</span> <span class="entry-org">— Kcell JSC (Telecom) · Almaty, Kazakhstan</span></div>
+                        <span class="entry-date">02/2026 – 11/2026</span>
+                    </div>
+                    <ul class="bullets">
+                        <li>Operated, monitored, and maintained a production fleet of <strong>63+ Python/Selenium RPA bots</strong> automating B2B and internal enterprise workflows across Windows and Linux servers.</li>
+                        <li>Engineered versioned <strong>GitLab CI/CD v3</strong> multi-server deployment pipelines and deployed <strong>Filebeat / ELK / Grafana</strong> observability with real-time Telegram alerting for 20+ mission-critical bots.</li>
+                        <li>Developed automated web parsers (Samruk, 2GIS) and B2B eSIM delivery automation generating <strong>6,000+ QR codes</strong> with Excel reconciliation reports.</li>
+                    </ul>
+                </div>
+
+                <div class="entry">
+                    <div class="entry-head">
+                        <div><span class="entry-title">DevOps Engineer (Internship)</span> <span class="entry-org">— KazNetCom · Almaty, Kazakhstan</span></div>
+                        <span class="entry-date">08/2025 – 09/2025</span>
+                    </div>
+                    <ul class="bullets">
+                        <li>Administered Dockerized <strong>Frigate NVR</strong> on Linux with <strong>NVIDIA CUDA</strong> hardware acceleration to optimize video inference throughput.</li>
+                        <li>Built a <strong>Zabbix &amp; Grafana</strong> infrastructure monitoring stack with Telegram base-station outage alerts and a custom GIS platform integrating OpenStreetMap with draw.io network diagrams.</li>
+                    </ul>
+                </div>
+
+                <div class="entry">
+                    <div class="entry-head">
+                        <div><span class="entry-title">Automation &amp; Data Engineer (Internship)</span> <span class="entry-org">— Financial Regulatory Agency · Almaty, Kazakhstan</span></div>
+                        <span class="entry-date">06/2025 – 08/2025</span>
+                    </div>
+                    <ul class="bullets">
+                        <li>Designed <strong>n8n</strong> automated reporting pipelines integrating GLPI and Bitrix24 via reverse-engineered APIs and structured data extraction from .docx files using local <strong>Ollama LLMs</strong>.</li>
+                        <li>Built an end-to-end <strong>RAG system</strong> with web scraping, embeddings, and <strong>PostgreSQL / PGVector</strong>, using distributed locking to eliminate race conditions under strict network isolation.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Education</h2>
+                <div class="entry">
+                    <div class="entry-head">
+                        <div><span class="entry-title">M.Sc. in Human-Centered Artificial Intelligence (Classe LM-55 R)</span> <span class="entry-org">— Università degli Studi di Milano (UNIMI)</span></div>
+                        <span class="entry-date">09/2026 – 2028</span>
+                    </div>
+                    <div style="font-size: 8.55pt; color: #3b423e;">Milan, Italy · Joint program (UNIMI / UniMiB / UniPV) · DSU Scholarship Beneficiary · ORCID: 0009-0000-7088-3513</div>
+                </div>
+                <div class="entry">
+                    <div class="entry-head">
+                        <div><span class="entry-title">B.Sc. in Computer Science</span> <span class="entry-org">— Suleyman Demirel University (SDU) · Almaty, Kazakhstan</span></div>
+                        <span class="entry-date">09/2022 – 06/2026</span>
+                    </div>
+                    <div style="font-size: 8.55pt; color: #3b423e;">GPA: <strong>3.54 / 4.00</strong> · Senior Capstone Exhibition Finalist (ARIA Autonomous Robot)</div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Selected Engineering Projects</h2>
+                <ul class="bullets">
+                    <li><strong>Browser-Integrated RAG Ecosystem:</strong> Self-hosted Qdrant + n8n + Docker pipeline exposed via Cloudflare Tunnel with a custom browser extension (PC/mobile), Google Drive sync, Telegram bot, and context-pruning reducing token overhead by <strong>~70%</strong>.</li>
+                    <li><strong>ARIA — Autonomous 360° Voice &amp; Smart-Home Robot (SDU Finalist / Copernicus Berlin e.V.):</strong> Team-built hardware AI assistant combining 360° vision tracking, real-time voice interaction, and Xiaomi IoT device control.</li>
+                    <li><strong>Multi-Channel AI Bots &amp; RVC Voice Conversion:</strong> Built Dockerized WhatsApp (Evolution API), Instagram (Meta API), and Telegram AI bots; trained custom PyTorch RVC voice models from scratch on 4GB VRAM with UVR5 preprocessing.</li>
+                    <li><strong>Alchemy 2D (<a href="https://alchemy.kenuki.dev">alchemy.kenuki.dev</a>) &amp; Movie Recommender:</strong> Interactive 2D elemental spell-crafting web prototype and TF-IDF / cosine-similarity recommender across 5,000+ TMDB films (Flask, Scikit-learn).</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Technical Skills</h2>
+                <table class="skills-table">
+                    <tr>
+                        <td class="cat">Languages &amp; Backend</td>
+                        <td>Python (Highly Specialised), SQL, FastAPI, Flask, JavaScript, Bash / PowerShell, C#, Java</td>
+                    </tr>
+                    <tr>
+                        <td class="cat">AI, RAG &amp; Data</td>
+                        <td>RAG Architectures, LLMs (Ollama / Gemini), PostgreSQL, PGVector, Qdrant, Oracle, Pandas, NumPy, PyTorch, Scikit-learn</td>
+                    </tr>
+                    <tr>
+                        <td class="cat">Automation &amp; RPA</td>
+                        <td>Selenium, Playwright, n8n, Web Scraping, REST API Integration, Telegram / Meta / Evolution APIs</td>
+                    </tr>
+                    <tr>
+                        <td class="cat">DevOps &amp; Observability</td>
+                        <td>Docker, Linux Administration, GitLab CI/CD, Filebeat, ELK / Kibana, Grafana, Prometheus, Zabbix, Ansible, Git, NVIDIA CUDA</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section class="section" style="margin-bottom: 0;">
+                <div class="two-col">
+                    <div>
+                        <h2 class="section-title">Certifications</h2>
+                        <ul class="compact-list">
+                            <li><strong>Google Data Analytics Professional</strong> — Coursera (2025)</li>
+                            <li><strong>PostgreSQL for Everybody (Specialization)</strong> — Univ. of Michigan (2025)</li>
+                            <li><strong>HCIA-Datacom (Networking)</strong> — Huawei (2023–2026)</li>
+                            <li><strong>Selenium on Python</strong> — Stepik (<a href="https://stepik.org/cert/2644209">cert/2644209</a>, 2024)</li>
+                            <li><strong>Python Backend Engineering</strong> — TechOrda</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2 class="section-title">Languages</h2>
+                        <ul class="compact-list">
+                            <li><strong>English:</strong> C1 Proficient — <strong>IELTS Academic 7.5</strong> (L:8.0, R:7.5, W:6.5, S:7.0; Dec 2025)</li>
+                            <li><strong>Kazakh &amp; Russian:</strong> Native (Mother tongues)</li>
+                            <li><strong>Italian:</strong> A1 Beginner (actively studying)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="gdpr">
+            I hereby authorize the processing of my personal data included in this CV in compliance with EU Regulation 2016/679 (GDPR).
+        </footer>
+    </div>
+</body>
+</html>

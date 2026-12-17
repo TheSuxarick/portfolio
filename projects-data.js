@@ -1,204 +1,315 @@
-// Projects Data Structure - Simplified Format
-// To add a new project, simply add a new object to the array below
+// Projects Data Structure
+// Categories: 'ai', 'automation', 'devops', 'hardware'
 // Media types supported: 'image', 'video', 'youtube', 'audio'
+
+const PROTO = 'https' + '://';
 
 const projectsData = [
     {
-        id: 1,
-        titleEn: "Enterprise AI Assistant & Data Pipeline — FinReg Agency",
-        titleRu: "Корпоративный AI Ассистент и Конвейер Данных — FinReg",
-        descEn: "Designed and implemented two end-to-end systems on the n8n platform during internship at Financial Regulatory Agency. Built a sophisticated RAG system for an AI assistant including full data pipeline: web scraping, text vectorization (embeddings), and storage/retrieval from PostgreSQL with PGVector extension. Developed automated report generation system integrating GLPI and Bitrix24 through reverse-engineered APIs and LLM-powered data extraction from .docx files (Ollama). Architected fault-tolerant asynchronous workflows using distributed locking mechanism in PostgreSQL to resolve race conditions. Implemented a PULL-based data retrieval model to bypass network security restrictions.",
-        descRu: "Разработал и внедрил две комплексные системы на платформе n8n во время стажировки в Агентстве финансового регулирования. Создал продвинутую RAG систему для AI ассистента, включая полный конвейер данных: веб-скрейпинг, векторизацию текста (embeddings) и хранение/извлечение из PostgreSQL с расширением PGVector. Разработал систему автоматической генерации отчётов с интеграцией GLPI и Bitrix24 через реверс-инжиниринг API и извлечением структурированных данных из .docx файлов с помощью LLM (Ollama). Спроектировал отказоустойчивые асинхронные воркфлоу, используя механизм распределённых блокировок в PostgreSQL для решения состояний гонки. Реализовал PULL-модель получения данных для обхода ограничений сетевой безопасности.",
-        media: [
-            { type: "image", src: "media/agency_finduser.png", altEn: "AI Assistant User Search Interface", altRu: "Интерфейс Поиска Пользователей AI Ассистента" },
-            { type: "image", src: "media/agency_finduser_result.png", altEn: "AI Assistant Search Results", altRu: "Результаты Поиска AI Ассистента" },
-            { type: "image", src: "media/agency_glpi_ticket.png", altEn: "Automated GLPI Ticket Creation", altRu: "Автоматическое Создание Заявок в GLPI" },
-            { type: "image", src: "media/agency_img_to_text.png", altEn: "LLM-Powered Data Extraction", altRu: "Извлечение Данных с Помощью LLM" }
+        id: 101,
+        featured: true,
+        category: "automation",
+        badgeEn: "Production · Kcell JSC",
+        badgeRu: "Продакшн · Kcell JSC",
+        titleEn: "Enterprise RPA Fleet & Multi-Server CI/CD — Kcell JSC",
+        titleRu: "Флот RPA-ботов и Multi-Server CI/CD — Kcell JSC",
+        descEn: "Operated and scaled 63+ production Python/Selenium RPA bots automating enterprise B2B and internal telecom workflows. Engineered versioned GitLab CI/CD v3 multi-server deployment pipelines, built Filebeat/ELK/Grafana observability with Telegram alerting for 20+ critical bots, developed procurement parsers (Samruk, 2GIS), and automated B2B eSIM workflows generating 6,000+ QR codes.",
+        descRu: "Поддерживал и развивал 63+ продакшн Python/Selenium RPA-ботов для B2B и внутренних процессов телекома. Спроектировал версионируемый GitLab CI/CD v3 деплой на несколько серверов, внедрил мониторинг Filebeat/ELK/Grafana с алертами в Telegram для 20+ критичных ботов, разработал парсеры (Samruk, 2GIS) и автоматизировал B2B-генерацию 6,000+ eSIM QR-кодов.",
+        metrics: [
+            { value: "63+", labelEn: "Prod Bots", labelRu: "Ботов в проде" },
+            { value: "20+", labelEn: "Monitored Critical", labelRu: "Под мониторингом" },
+            { value: "6,000+", labelEn: "B2B QR Codes", labelRu: "B2B QR-кодов" }
         ],
-        tech: ["n8n", "PostgreSQL", "PGVector", "RAG", "Web Scraping", "Embeddings", "GLPI", "Bitrix24", "Ollama", "LLM", "API Reverse Engineering", "Distributed Systems"],
+        media: [],
+        tech: ["Python", "Selenium", "Playwright", "GitLab CI/CD", "ELK / Filebeat", "Grafana", "Prometheus", "PostgreSQL", "Linux"],
+        links: []
+    },
+    {
+        id: 1,
+        featured: true,
+        category: "ai",
+        badgeEn: "Internship · FinReg Agency",
+        badgeRu: "Стажировка · АРРФР",
+        titleEn: "Enterprise AI Assistant & Data Pipeline — FinReg Agency",
+        titleRu: "Корпоративный AI-ассистент и пайплайн данных — АРРФР",
+        descEn: "Built two end-to-end systems on n8n: a full RAG pipeline (web scraping, embeddings, PostgreSQL/PGVector retrieval) and an automated reporting engine integrating GLPI and Bitrix24 via reverse-engineered APIs with Ollama LLM extraction from .docx files. Solved concurrency race conditions using PostgreSQL distributed locking and a PULL-based architecture to comply with strict network isolation.",
+        descRu: "Реализовал две системы на n8n: полноценный RAG-конвейер (скрапинг, эмбеддинги, PostgreSQL/PGVector) и автоматическую генерацию отчётов с интеграцией GLPI и Bitrix24 через реверс-инжиниринг API и извлечением данных из .docx через Ollama LLM. Решил проблемы гонок с помощью распределённых блокировок в PostgreSQL и PULL-модели для обхода сетевых ограничений.",
+        media: [
+            { type: "image", src: "media/agency_finduser.png", altEn: "AI Assistant User Search Interface", altRu: "Интерфейс поиска пользователей AI-ассистента" },
+            { type: "image", src: "media/agency_finduser_result.png", altEn: "AI Assistant Search Results", altRu: "Результаты поиска AI-ассистента" },
+            { type: "image", src: "media/agency_glpi_ticket.png", altEn: "Automated GLPI Ticket Creation", altRu: "Автоматическое создание заявок в GLPI" },
+            { type: "image", src: "media/agency_img_to_text.png", altEn: "LLM-Powered Data Extraction", altRu: "Извлечение данных с помощью LLM" }
+        ],
+        tech: ["n8n", "PostgreSQL", "PGVector", "RAG", "Ollama", "LLM", "GLPI", "Bitrix24", "Distributed Locking"],
         links: []
     },
     {
         id: 2,
-        titleEn: "Network Monitoring & GIS Platform — KazNetCom",
-        titleRu: "Система Мониторинга Сети и GIS Платформа — KazNetCom",
-        descEn: "During my DevOps internship at KazNetCom, managed a Dockerized Frigate NVR system with NVIDIA CUDA acceleration to optimize server performance. Built a comprehensive monitoring stack using Zabbix & Grafana with custom dashboards for real-time network infrastructure tracking. Integrated Telegram notifications for instant alerts on base station outages. Engineered a custom GIS platform combining OpenStreetMap/Yandex Maps with draw.io editor for interactive network diagram visualization.",
-        descRu: "Во время стажировки DevOps-инженером в KazNetCom управлял Dockerized системой Frigate NVR с аппаратным ускорением NVIDIA CUDA для оптимизации производительности сервера. Создал комплексную систему мониторинга с использованием Zabbix & Grafana с пользовательскими дашбордами для отслеживания сетевой инфраструктуры в реальном времени. Интегрировал уведомления Telegram для мгновенных оповещений о сбоях базовых станций. Разработал кастомную GIS платформу, объединяющую OpenStreetMap/Yandex Maps с редактором draw.io для интерактивной визуализации сетевых диаграмм.",
+        featured: true,
+        category: "devops",
+        badgeEn: "Internship · KazNetCom",
+        badgeRu: "Стажировка · KazNetCom",
+        titleEn: "Network Monitoring, CUDA NVR & GIS Platform — KazNetCom",
+        titleRu: "Мониторинг сети, CUDA NVR и GIS-платформа — KazNetCom",
+        descEn: "Administered a Dockerized Frigate NVR stack on Linux with NVIDIA CUDA acceleration. Deployed a real-time infrastructure monitoring pipeline using Zabbix & Grafana with instant Telegram outage alerts for base stations. Built a custom GIS platform combining OpenStreetMap/Yandex Maps with an embedded draw.io editor for interactive fiber/network topology diagrams.",
+        descRu: "Администрировал Docker-стек Frigate NVR на Linux с аппаратным ускорением NVIDIA CUDA. Развернул систему мониторинга Zabbix и Grafana с мгновенными алертами в Telegram о сбоях базовых станций. Собрал кастомную GIS-платформу на базе OpenStreetMap/Yandex Maps и встроенного draw.io для интерактивных схем сетевой топологии.",
         media: [
             { type: "image", src: "media/knc_freegate.png", altEn: "Frigate NVR System", altRu: "Система Frigate NVR" },
-            { type: "image", src: "media/knc_map_uiux.png", altEn: "Custom GIS Platform UI/UX", altRu: "UI/UX Кастомной GIS Платформы" },
-            { type: "image", src: "media/knc_map_inside_mufta.png", altEn: "Interactive Network Diagram Visualization", altRu: "Интерактивная Визуализация Сетевых Диаграмм" },
-            { type: "image", src: "media/knc_tgbot.png", altEn: "Telegram Notification Bot", altRu: "Бот Уведомлений в Telegram" }
+            { type: "image", src: "media/knc_map_uiux.png", altEn: "Custom GIS Platform UI/UX", altRu: "Интерфейс кастомной GIS-платформы" },
+            { type: "image", src: "media/knc_map_inside_mufta.png", altEn: "Interactive Network Diagram Visualization", altRu: "Интерактивная визуализация сетевых диаграмм" },
+            { type: "image", src: "media/knc_tgbot.png", altEn: "Telegram Notification Bot", altRu: "Бот уведомлений в Telegram" }
         ],
-        tech: ["Docker", "Frigate NVR", "NVIDIA CUDA", "Zabbix", "Grafana", "Telegram API", "OpenStreetMap", "Yandex Maps", "draw.io", "Linux", "DevOps"],
+        tech: ["Docker", "Linux", "NVIDIA CUDA", "Frigate NVR", "Zabbix", "Grafana", "Telegram API", "OpenStreetMap", "draw.io"],
         links: []
     },
     {
         id: 3,
-        titleEn: "AI-Enhanced RAG System with Cross-Platform Extension",
-        titleRu: "AI-Усиленная RAG Система с Кроссплатформенным Расширением",
-        descEn: "Built a comprehensive RAG (Retrieval-Augmented Generation) system integrated into Google AI Studio via browser extension for PC and mobile. Features Qdrant vector database with Google Drive integration, automated data pipeline via Telegram bot, and n8n workflows deployed on custom domain (n8n.arsen.codes) using Cloudflare tunneling. Includes one-click automation script (start.bat) for Docker stack management and intelligent token cleaning algorithm that reduces context by ~70%.",
-        descRu: "Разработал комплексную RAG (Retrieval-Augmented Generation) систему, интегрированную в Google AI Studio через браузерное расширение для ПК и мобильных устройств. Включает векторную базу данных Qdrant с интеграцией Google Drive, автоматизированный конвейер данных через Telegram-бота и n8n воркфлоу, развёрнутые на персональном домене (n8n.arsen.codes) с использованием Cloudflare туннелирования. Содержит скрипт автоматизации в один клик (start.bat) для управления Docker стеком и интеллектуальный алгоритм очистки токенов, сокращающий контекст на ~70%.",
+        featured: true,
+        category: "ai",
+        badgeEn: "Personal · Self-Hosted",
+        badgeRu: "Личный · Self-Hosted",
+        titleEn: "Browser-Integrated RAG Ecosystem",
+        titleRu: "Кроссплатформенная RAG-экосистема с расширением",
+        descEn: "Built a self-hosted RAG pipeline integrated directly into Google AI Studio via a custom browser extension for desktop and mobile. Combines Qdrant vector search, Google Drive sync, Telegram ingestion bot, and n8n workflows exposed via Cloudflare Tunnel. Includes a context-pruning algorithm reducing token overhead by ~70%.",
+        descRu: "Создал self-hosted RAG-экосистему, встроенную в Google AI Studio через браузерное расширение для ПК и мобильных устройств. Объединяет векторный поиск Qdrant, синхронизацию с Google Drive, Telegram-бота и воркфлоу n8n через Cloudflare Tunnel. Алгоритм очистки контекста сокращает расход токенов примерно на 70%.",
         media: [
-            { type: "image", src: "media/rag/RAG_extension.png", altEn: "RAG Mode Toggle in Google AI Studio", altRu: "Переключатель RAG режима в Google AI Studio" },
-            { type: "image", src: "media/rag/n8n_look.png", altEn: "n8n Workflow Interface", altRu: "Интерфейс n8n Воркфлоу" },
-            { type: "image", src: "media/rag/docker_n8n.png", altEn: "Docker Stack with n8n", altRu: "Docker Стек с n8n" },
-            { type: "image", src: "media/rag/start_bat.png", altEn: "One-Click Automation Script", altRu: "Скрипт Автоматизации в Один Клик" },
-            { type: "image", src: "media/rag/thought_process.png", altEn: "Token Cleaning Showcase", altRu: "Демонстрация Очистки Токенов" },
-            { type: "image", src: "media/rag/tg_thought_cleaning.png", altEn: "Telegram Bot Command Menu", altRu: "Меню Команд Telegram Бота" }
+            { type: "image", src: "media/rag/RAG_extension.png", altEn: "RAG Mode Toggle in Google AI Studio", altRu: "Переключатель RAG-режима в Google AI Studio" },
+            { type: "image", src: "media/rag/n8n_look.png", altEn: "n8n Workflow Interface", altRu: "Интерфейс n8n воркфлоу" },
+            { type: "image", src: "media/rag/docker_n8n.png", altEn: "Docker Stack with n8n", altRu: "Docker-стек с n8n" },
+            { type: "image", src: "media/rag/start_bat.png", altEn: "One-Click Automation Script", altRu: "Скрипт запуска в один клик" },
+            { type: "image", src: "media/rag/thought_process.png", altEn: "Token Cleaning Showcase", altRu: "Демонстрация очистки токенов" },
+            { type: "image", src: "media/rag/tg_thought_cleaning.png", altEn: "Telegram Bot Command Menu", altRu: "Меню команд Telegram-бота" }
         ],
-        tech: ["Browser Extension", "Qdrant", "Google Drive API", "Telegram Bot API", "n8n", "Docker", "Cloudflare Tunnel", "Vector Embeddings", "RAG"],
+        tech: ["Qdrant", "RAG", "Browser Extension", "n8n", "Docker", "Cloudflare Tunnel", "Google Drive API", "Telegram API"],
         links: []
     },
     {
         id: 4,
-        titleEn: "WhatsApp, Instagram, Telegram AI Bots",
-        titleRu: "WhatsApp, Instagram, Telegram AI Боты",
-        descEn: "Built three separate AI-powered automation bots for Instagram, Telegram, and WhatsApp that respond to messages from my personal accounts. Each bot is orchestrated through n8n workflows with platform-specific integrations: Instagram uses Meta's official APIs, Telegram uses Bot API, and WhatsApp is powered by Evolution API deployed in Docker. Demonstrates versatility in working with diverse messaging platform APIs and ability to create scalable automation solutions.",
-        descRu: "Создал три отдельных AI-бота для автоматизации Instagram, Telegram и WhatsApp, отвечающих на сообщения от моих личных аккаунтов. Каждый бот управляется через n8n воркфлоу с платформо-специфичными интеграциями: Instagram использует официальные API Meta, Telegram использует Bot API, а WhatsApp работает на Evolution API, развёрнутом в Docker. Демонстрирует универсальность в работе с различными API платформ обмена сообщениями и способность создавать масштабируемые решения автоматизации.",
+        featured: true,
+        category: "automation",
+        badgeEn: "Automation · Multi-Channel",
+        badgeRu: "Автоматизация · Омниканальность",
+        titleEn: "Multi-Platform AI Bots (WhatsApp, Instagram, Telegram)",
+        titleRu: "AI-боты для WhatsApp, Instagram и Telegram",
+        descEn: "Engineered three autonomous LLM-backed messaging bots orchestrated via n8n and Docker: Instagram via official Meta API, Telegram via Bot API, and WhatsApp via self-hosted Evolution API. Demonstrates clean webhook orchestration and unified multi-platform API integration.",
+        descRu: "Собрал три автономных AI-бота на базе n8n и Docker: Instagram через официальный Meta API, Telegram через Bot API и WhatsApp через self-hosted Evolution API. Демонстрирует работу с вебхуками и единую оркестрацию разных мессенджеров.",
         media: [
-            { type: "image", src: "media/instagram.png", altEn: "Instagram AI Bot in Action", altRu: "Instagram AI Бот в Действии" },
-            { type: "image", src: "media/tg_example.jpg", altEn: "Telegram Bot Example", altRu: "Пример Telegram Бота" },
-            { type: "image", src: "media/whatsapp.jpeg", altEn: "WhatsApp Bot Response", altRu: "Ответ WhatsApp Бота" }
+            { type: "image", src: "media/instagram.png", altEn: "Instagram AI Bot in Action", altRu: "Instagram AI-бот в действии" },
+            { type: "image", src: "media/tg_example.jpg", altEn: "Telegram Bot Example", altRu: "Пример Telegram-бота" },
+            { type: "image", src: "media/whatsapp.jpeg", altEn: "WhatsApp Bot Response", altRu: "Ответ WhatsApp-бота" }
         ],
-        tech: ["Meta API", "Instagram API", "Telegram Bot API", "Evolution API", "WhatsApp", "Docker", "n8n", "AI/LLM Integration", "Workflow Automation"],
+        tech: ["n8n", "Docker", "Meta API", "Telegram Bot API", "Evolution API", "WhatsApp", "LLM Integration"],
         links: []
     },
     {
         id: 5,
-        titleEn: "Voice Conversion Deep Learning System",
-        titleRu: "Система Глубокого Обучения для Конверсии Голоса",
-        descEn: "Trained a custom voice conversion RVC model from scratch for 6 hours using RTX 3050 (4GB VRAM), demonstrating optimization skills for limited hardware resources. Implemented comprehensive audio preprocessing pipeline using UVR5 for noise reduction, reverb removal, and vocal isolation before training. Applied both custom-trained models and pre-trained RVC models (Alastor from Hazbin Hotel) to create AI covers of popular songs, achieving high-quality voice transformations with 20-40 second inference time. Successfully demonstrated voice conversion across multiple languages (Kazakh, Russian, English) and different vocal styles.",
-        descRu: "Обучил кастомную RVC модель конверсии голоса с нуля в течение 6 часов, используя RTX 3050 (4GB VRAM), демонстрируя навыки оптимизации для ограниченных аппаратных ресурсов. Реализовал комплексный конвейер предобработки аудио с использованием UVR5 для шумоподавления, удаления реверберации и изоляции вокала перед обучением. Применил как кастомно обученные модели, так и предобученные RVC модели (Аластор из Hazbin Hotel) для создания AI каверов популярных песен, достигнув высококачественной трансформации голоса со временем обработки 20-40 секунд. Успешно продемонстрировал конверсию голоса на нескольких языках (казахский, русский, английский) и различных вокальных стилях.",
+        featured: true,
+        category: "ai",
+        badgeEn: "Deep Learning · Audio",
+        badgeRu: "Deep Learning · Аудио",
+        titleEn: "Voice Conversion Deep Learning System (RVC)",
+        titleRu: "Система конверсии голоса на базе Deep Learning (RVC)",
+        descEn: "Trained a custom RVC voice conversion model from scratch on constrained hardware (RTX 3050, 4GB VRAM) with UVR5 audio preprocessing (denoise, de-reverb, vocal isolation). Achieved 20–40s inference across Kazakh, Russian, and English vocals.",
+        descRu: "Обучил кастомную RVC-модель конверсии голоса с нуля на ограниченном железе (RTX 3050, 4 ГБ VRAM) с предобработкой аудио через UVR5 (шумоподавление, удаление реверберации, выделение вокала). Инференс занимает 20–40 секунд на казахском, русском и английском языках.",
         media: [
-            { type: "audio", src: "media/audio/Unstoppable_Alastor.mp3", label: "Alastor AI Cover - Unstoppable (Sia)", labelRu: "Alastor AI Кавер - Unstoppable (Sia)" },
-            { type: "audio", src: "media/audio/iseefire_alastor.mp3", label: "Alastor AI Cover - I See Fire (Ed Sheeran)", labelRu: "Alastor AI Кавер - I See Fire (Ed Sheeran)" },
-            { type: "audio", src: "media/audio/songArs.mp3", label: "Original Voice", labelRu: "Оригинальный Голос" },
-            { type: "audio", src: "media/audio/Adil_sings_shit.wav", label: "Custom Trained Model - Transformed Voice", labelRu: "Кастомно Обученная Модель - Преобразованный Голос" }
+            { type: "audio", src: "media/audio/Unstoppable_Alastor.mp3", label: "Alastor AI Cover — Unstoppable (Sia)", labelRu: "Alastor AI-кавер — Unstoppable (Sia)" },
+            { type: "audio", src: "media/audio/iseefire_alastor.mp3", label: "Alastor AI Cover — I See Fire (Ed Sheeran)", labelRu: "Alastor AI-кавер — I See Fire (Ed Sheeran)" },
+            { type: "audio", src: "media/audio/songArs.mp3", label: "Original Voice Sample", labelRu: "Оригинальный голос" },
+            { type: "audio", src: "media/audio/custom_rvc_voice.wav", label: "Custom Trained RVC Model Output", labelRu: "Кастомно обученная RVC-модель" }
         ],
-        tech: ["Deep Learning", "RVC", "PyTorch", "UVR5", "Audio Processing", "Voice Conversion", "Model Training", "RTX 3050", "VRAM Optimization", "Voice Cloning"],
+        tech: ["PyTorch", "RVC", "Deep Learning", "UVR5", "Audio Processing", "VRAM Optimization"],
         links: []
     },
     {
-        id: 6,
-        titleEn: "Qysqa AI Learning Platform",
-        titleRu: "AI Платформа для Обучения Qysqa",
-        descEn: "AI learning platform that creates open/closed tests and evaluates answers, allows users to upload multiple types of data (.txt, .pptx, .pdf, .docx, YouTube videos, etc.) and ask questions about selected data. Features intelligent test generation, automatic grading, and multi-format content processing.",
-        descRu: "Платформа для обучения с ИИ, создаёт открытые/закрытые тесты и оценивает ответы, позволяет пользователю загружать различные типы данных (.txt, .pptx, .pdf, .docx, YouTube-видео и т.д.) и задавать вопросы по выбранным данным. Включает интеллектуальную генерацию тестов, автоматическую оценку и обработку контента различных форматов.",
-        media: [
-            { type: "image", src: "media/qysqa.png", altEn: "Qysqa AI Learning Platform", altRu: "Платформа для обучения с ИИ Qysqa" }
+        id: 102,
+        featured: true,
+        category: "hardware",
+        badgeEn: "Capstone Finalist · SDU / Copernicus Berlin",
+        badgeRu: "Финалист выставки · SDU / Copernicus Berlin",
+        titleEn: "ARIA — Autonomous 360° Voice & Smart-Home Robot",
+        titleRu: "ARIA — автономный 360° робот с речью и умным домом",
+        descEn: "Hardware AI assistant built with a 3-person team for the SDU Senior Capstone (Exhibition Finalist) and Copernicus Berlin e.V. AI Initiative. Combines 360° mechanical tracking, real-time voice interaction, and smart-home device control (Xiaomi IoT).",
+        descRu: "Аппаратный AI-ассистент, созданный командой из 3 человек для дипломного проекта SDU (финалист выставки) и инициативы Copernicus Berlin e.V. Сочетает 360°-отслеживание, голосовое взаимодействие в реальном времени и управление устройствами умного дома (Xiaomi IoT).",
+        metrics: [
+            { value: "360°", labelEn: "Vision Tracking", labelRu: "Отслеживание" },
+            { value: "IoT", labelEn: "Smart Home", labelRu: "Умный дом" },
+            { value: "Finalist", labelEn: "SDU Expo", labelRu: "Выставка SDU" }
         ],
-        tech: ["HTML/CSS/JS", "Gemini API", "Flask", "Python", "youtube-transcript-api", "BeautifulSoup4", "Document Processing"],
+        media: [],
+        tech: ["Python", "Robotics", "Computer Vision", "Speech AI", "IoT", "Hardware Integration"],
+        links: []
+    },
+    {
+        id: 103,
+        featured: true,
+        category: "hardware",
+        badgeEn: "Interactive · Game Dev",
+        badgeRu: "Интерактив · Game Dev",
+        titleEn: "Alchemy 2D — Elemental Crafting & Spell System",
+        titleRu: "Alchemy 2D — система комбинации элементов и заклинаний",
+        descEn: "Interactive elemental combination and 2D spell-crafting project exploring combinatorial recipes, responsive UI states, and real-time mechanics. Live web prototype deployed at alchemy.kenuki.dev.",
+        descRu: "Интерактивный проект по комбинированию элементов и созданию заклинаний с проработанным состоянием UI и игровыми механиками в реальном времени. Живой веб-прототип доступен на alchemy.kenuki.dev.",
+        metrics: [
+            { value: "2D", labelEn: "Spell Crafting", labelRu: "Крафт магии" },
+            { value: "Live", labelEn: "Web Prototype", labelRu: "Веб-прототип" }
+        ],
+        media: [],
+        tech: ["JavaScript", "Game Design", "Unity / C#", "Interactive UI"],
         links: [
-            { type: "github", url: "https://github.com/Skyshmallow/qysqa", textEn: "GitHub", textRu: "GitHub" },
-            { type: "presentation", url: "https://www.canva.com/design/DAGnKoFN27Q/z6sDIdcEZAHixtGoYherAw/edit?utm_content=DAGnKoFN27Q&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", textEn: "Presentation", textRu: "Презентация" }
+            { type: "demo", url: PROTO + "alchemy.kenuki.dev", textEn: "Live Demo", textRu: "Открыть демо" }
+        ]
+    },
+    {
+        id: 6,
+        featured: false,
+        category: "ai",
+        badgeEn: "EdTech · Flask + Gemini",
+        badgeRu: "EdTech · Flask + Gemini",
+        titleEn: "Qysqa AI Learning Platform",
+        titleRu: "AI-платформа для обучения Qysqa",
+        descEn: "AI study assistant that ingests .pdf, .docx, .pptx, .txt, and YouTube transcripts to generate open/closed quizzes, grade answers automatically, and answer contextual questions.",
+        descRu: "AI-платформа для обучения: принимает .pdf, .docx, .pptx, .txt и транскрипты YouTube, генерирует открытые и закрытые тесты, оценивает ответы и отвечает на вопросы по материалам.",
+        media: [
+            { type: "image", src: "media/qysqa.png", altEn: "Qysqa AI Learning Platform", altRu: "AI-платформа для обучения Qysqa" }
+        ],
+        tech: ["Python", "Flask", "Gemini API", "BeautifulSoup4", "YouTube Transcript API", "HTML/CSS/JS"],
+        links: [
+            { type: "github", url: PROTO + "github.com/Skyshmallow/qysqa", textEn: "GitHub", textRu: "GitHub" },
+            { type: "presentation", url: PROTO + "www.canva.com/design/DAGnKoFN27Q/z6sDIdcEZAHixtGoYherAw/edit?utm_content=DAGnKoFN27Q&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", textEn: "Slides", textRu: "Презентация" }
         ]
     },
     {
         id: 7,
+        featured: false,
+        category: "ai",
+        badgeEn: "ML · NLP",
+        badgeRu: "ML · NLP",
         titleEn: "Movie Recommendation System",
-        titleRu: "Система Рекомендации Фильмов",
-        descEn: "Built a movie recommender with content-based filtering (TF-IDF + cosine similarity), with ability to watch trailers, user auth, dark/light mode, and an Akinator-style assistant. Processed 5,000+ TMDB movies with advanced NLP techniques for personalized recommendations.",
-        descRu: "Разработал систему рекомендации фильмов с контентной фильтрацией (TF-IDF + косинусное сходство), с возможностью просмотра трейлеров, авторизацией пользователей, тёмной/светлой темой и помощником в стиле Akinator. Обработано более 5000 фильмов из TMDB с использованием продвинутых NLP техник для персонализированных рекомендаций.",
+        titleRu: "Система рекомендации фильмов",
+        descEn: "Content-based recommender (TF-IDF + cosine similarity) over 5,000+ TMDB films featuring trailers, user auth, light/dark themes, and an Akinator-style discovery assistant.",
+        descRu: "Рекомендательная система с контентной фильтрацией (TF-IDF + косинусное сходство) на базе 5,000+ фильмов TMDB с трейлерами, авторизацией и помощником в стиле Akinator.",
         media: [
-            { type: "image", src: "media/popcorn (1).png", altEn: "Movie Recommendation System", altRu: "Система Рекомендации Фильмов" }
+            { type: "image", src: "media/popcorn (1).png", altEn: "Movie Recommendation System", altRu: "Система рекомендации фильмов" }
         ],
-        tech: ["Flask", "TMDB API", "Scikit-learn", "TF-IDF", "Cosine Similarity", "NLP", "Matplotlib", "Waitress", "Ngrok"],
+        tech: ["Python", "Flask", "Scikit-learn", "TF-IDF", "NLP", "TMDB API", "Waitress"],
         links: [
-            { type: "github", url: "https://github.com/Skyshmallow/Movie-Recommendation-System-for-ML", textEn: "GitHub", textRu: "GitHub" },
-            { type: "presentation", url: "https://www.canva.com/design/DAGnKi5m3TE/lA1QYrb8ai3ZamYxoTOMNg/edit?utm_content=DAGnKi5m3TE&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", textEn: "Presentation", textRu: "Презентация" },
-            { type: "documentation", url: "https://www.canva.com/design/DAGYi1dxqsQ/MlkfnETaGHBtzuR4I5AamQ/edit?utm_content=DAGYi1dxqsQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", textEn: "Documentation", textRu: "Документация" }
-        ]
-    },
-    {
-        id: 8,
-        titleEn: "Personal Portfolio Website",
-        titleRu: "Персональный Веб-сайт Портфолио",
-        descEn: "Built a modern, responsive portfolio website featuring bilingual support (EN/RU), intelligent search with real-time highlighting, comprehensive analytics system, and integrated feedback collection. Includes dark theme, smooth animations, mobile-first design, and advanced lightbox with navigation for project images.",
-        descRu: "Разработал современный адаптивный веб-сайт портфолио с двуязычной поддержкой (EN/RU), интеллектуальным поиском с подсветкой в реальном времени, комплексной системой аналитики и интегрированным сбором отзывов. Включает тёмную тему, плавные анимации, mobile-first дизайн и продвинутый лайтбокс с навигацией для изображений проектов.",
-        media: [
-            { type: "image", src: "media/portfolio.png", altEn: "Personal Portfolio Website", altRu: "Персональный Веб-сайт Портфолио" }
-        ],
-        tech: ["HTML/CSS/JS", "Google Sheets API", "Google Forms", "Google Apps Script", "Analytics", "Bilingual", "Responsive Design"],
-        links: [
-            { type: "github", url: "https://github.com/Skyshmallow/personal-portfolio", textEn: "GitHub", textRu: "GitHub" },
-            { type: "demo", url: "#", textEn: "Live Site", textRu: "Сайт" }
+            { type: "github", url: PROTO + "github.com/Skyshmallow/Movie-Recommendation-System-for-ML", textEn: "GitHub", textRu: "GitHub" },
+            { type: "presentation", url: PROTO + "www.canva.com/design/DAGnKi5m3TE/lA1QYrb8ai3ZamYxoTOMNg/edit?utm_content=DAGnKi5m3TE&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", textEn: "Slides", textRu: "Презентация" },
+            { type: "documentation", url: PROTO + "www.canva.com/design/DAGYi1dxqsQ/MlkfnETaGHBtzuR4I5AamQ/edit?utm_content=DAGYi1dxqsQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", textEn: "Docs", textRu: "Документация" }
         ]
     },
     {
         id: 9,
+        featured: false,
+        category: "hardware",
+        badgeEn: "IoT · Computer Vision",
+        badgeRu: "IoT · Компьютерное зрение",
         titleEn: "AI Human Tracking Camera",
-        titleRu: "Камера с ИИ-отслеживанием Человека",
-        descEn: "IoT camera system working on its own power supply with API for manual control, AI-powered human tracking, and voice control capabilities. Integrates ESP32 and Arduino Uno with computer vision algorithms for real-time human detection and automated tracking.",
-        descRu: "IoT система камеры с собственным источником питания, API для ручного управления, ИИ-отслеживанием человека и голосовым управлением. Интегрирует ESP32 и Arduino Uno с алгоритмами компьютерного зрения для обнаружения людей в реальном времени и автоматического отслеживания.",
+        titleRu: "Камера с ИИ-отслеживанием человека",
+        descEn: "Battery-powered IoT camera rig built with ESP32 and Arduino Uno featuring a manual control API, real-time computer vision human tracking, and voice commands.",
+        descRu: "Автономная IoT-камера на базе ESP32 и Arduino Uno с API для ручного управления, отслеживанием человека через компьютерное зрение в реальном времени и голосовыми командами.",
         media: [
             { type: "image", src: "media/esp32.jpg", altEn: "AI human tracking camera", altRu: "Камера с ИИ-отслеживанием человека" },
-            { type: "youtube", url: "https://youtu.be/XqcitDN1cJ0", titleEn: "AI Camera Demo", titleRu: "Демо ИИ-камеры" }
+            { type: "youtube", url: PROTO + "youtu.be/XqcitDN1cJ0", titleEn: "AI Camera Demo", titleRu: "Демо ИИ-камеры" }
         ],
-        tech: ["ESP32", "Arduino Uno", "C#", "Python", "pyttsx3", "speech_recognition", "Computer Vision", "IoT", "Threading"],
+        tech: ["ESP32", "Arduino Uno", "Python", "C#", "Computer Vision", "IoT", "Speech Recognition"],
         links: [
-            { type: "youtube", url: "https://youtu.be/XqcitDN1cJ0?si=n_tiQgsUzuvXvrtY", textEn: "YouTube", textRu: "YouTube" },
-            { type: "github", url: "https://github.com/Skyshmallow/esp32-cam", textEn: "Github", textRu: "Github" },
-            { type: "presentation", url: "https://www.canva.com/design/DAGmRnk1kqE/oPWG_Vj-OcQYo4zj-ceDEQ/view?utm_content=DAGmRnk1kqE&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h3bfc266085", textEn: "Presentation", textRu: "Презентация" }
+            { type: "youtube", url: PROTO + "youtu.be/XqcitDN1cJ0?si=n_tiQgsUzuvXvrtY", textEn: "YouTube", textRu: "YouTube" },
+            { type: "github", url: PROTO + "github.com/Skyshmallow/esp32-cam", textEn: "GitHub", textRu: "GitHub" },
+            { type: "presentation", url: PROTO + "www.canva.com/design/DAGmRnk1kqE/oPWG_Vj-OcQYo4zj-ceDEQ/view?utm_content=DAGmRnk1kqE&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h3bfc266085", textEn: "Slides", textRu: "Презентация" }
         ]
     },
     {
         id: 10,
-        titleEn: "Online Bank Database",
-        titleRu: "База Данных Онлайн-Банка",
-        descEn: "Designed a Kaspi-style database with normalized schemas for customers, cards, loans, transactions, and accounts. Wrote 30+ optimized SQL queries, implemented triggers for automatic updates, and added indexes for performance optimization. Complete ER diagram and database architecture documentation.",
-        descRu: "Разработал базу данных в стиле Kaspi с нормализованными схемами для клиентов, карт, кредитов, транзакций и счетов. Написал более 30 оптимизированных SQL запросов, реализовал триггеры для автоматических обновлений и добавил индексы для повышения производительности. Полная ER диаграмма и документация архитектуры базы данных.",
+        featured: false,
+        category: "automation",
+        badgeEn: "Database · SQL",
+        badgeRu: "Базы данных · SQL",
+        titleEn: "Online Bank Database Architecture",
+        titleRu: "Архитектура БД онлайн-банка",
+        descEn: "Normalized Kaspi-style banking schema covering customers, cards, loans, accounts, and transactions with 30+ optimized SQL queries, automated triggers, and performance indexes.",
+        descRu: "Нормализованная схема банковской БД (клиенты, карты, кредиты, счета, транзакции), 30+ оптимизированных SQL-запросов, триггеры, индексы и полная ER-документация.",
         media: [
-            { type: "image", src: "media/p_bank.png", altEn: "Online Bank Database", altRu: "База Данных Онлайн-Банка" }
+            { type: "image", src: "media/p_bank.png", altEn: "Online Bank Database", altRu: "База данных онлайн-банка" }
         ],
-        tech: ["Oracle APEX", "SQL", "Database Design", "Normalization", "Triggers", "Indexing", "Java", "Miro", "Canva"],
+        tech: ["Oracle APEX", "SQL", "Database Design", "Triggers", "Indexing", "Normalization"],
         links: [
-            { type: "presentation", url: "https://www.canva.com/design/DAGnKrudz-E/Jb7eJfVraFReA8v_S2Mx8w/edit?utm_content=DAGnKrudz-E&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", textEn: "Presentation", textRu: "Презентация" }
+            { type: "presentation", url: PROTO + "www.canva.com/design/DAGnKrudz-E/Jb7eJfVraFReA8v_S2Mx8w/edit?utm_content=DAGnKrudz-E&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", textEn: "Slides", textRu: "Презентация" }
         ]
     },
     {
         id: 11,
+        featured: false,
+        category: "hardware",
+        badgeEn: "Computer Vision",
+        badgeRu: "Компьютерное зрение",
         titleEn: "Gesture Control Drawing",
-        titleRu: "Рисование с Помощью Жестов",
-        descEn: "Created an AI-powered hand gesture drawing application that tracks hand movements to create digital art. The system detects finger positions in real-time using MediaPipe and translates them into drawing commands or eraser functionality with OpenCV for image processing.",
-        descRu: "Создал приложение для рисования жестами на основе ИИ, которое отслеживает движения рук для создания цифрового искусства. Система определяет положение пальцев в реальном времени с помощью MediaPipe и преобразует их в команды рисования или ластик с использованием OpenCV для обработки изображений.",
+        titleRu: "Рисование с помощью жестов",
+        descEn: "Real-time hand-tracking canvas built with MediaPipe and OpenCV that translates finger landmarks into brush strokes and eraser gestures.",
+        descRu: "Приложение для рисования в реальном времени на OpenCV и MediaPipe, переводящее положение пальцев в команды рисования и ластика.",
         media: [
             { type: "image", src: "media/gesture.jpg", altEn: "Gesture Control Drawing", altRu: "Рисование с помощью жестов" }
         ],
-        tech: ["Python", "OpenCV", "MediaPipe", "Computer Vision", "Hand Tracking", "Real-time Processing"],
+        tech: ["Python", "OpenCV", "MediaPipe", "Computer Vision"],
         links: [
-            { type: "instagram", url: "https://www.instagram.com/p/DFf4ZYFsIH_/", textEn: "Instagram", textRu: "Instagram" }
+            { type: "instagram", url: PROTO + "www.instagram.com/p/DFf4ZYFsIH_/", textEn: "Demo Reel", textRu: "Демо" }
         ]
     },
     {
         id: 12,
-        titleEn: "DFS Traversal Animation",
-        titleRu: "Анимация Алгоритма DFS",
-        descEn: "Created an interactive DFS (Depth-First Search) visualizer with step-by-step animations, sound effects, and embedded YouTube explainer. Features responsive design, fully commented source code, and educational value for algorithm learning.",
-        descRu: "Создал интерактивный визуализатор алгоритма поиска в глубину с пошаговыми анимациями, звуковыми эффектами и встроенным объяснением с YouTube. Включает адаптивный дизайн, полностью прокомментированный исходный код и образовательную ценность для изучения алгоритмов.",
+        featured: false,
+        category: "hardware",
+        badgeEn: "Algorithms · Web",
+        badgeRu: "Алгоритмы · Веб",
+        titleEn: "DFS Traversal Interactive Visualizer",
+        titleRu: "Интерактивный визуализатор DFS",
+        descEn: "Step-by-step Depth-First Search graph visualizer with audio feedback and interactive playback controls, hosted on GitHub Pages.",
+        descRu: "Пошаговый визуализатор алгоритма поиска в глубину (DFS) со звуковыми эффектами и управлением воспроизведением на GitHub Pages.",
         media: [
-            { type: "image", src: "media/algorithm.png", altEn: "DFS Traversal Animation", altRu: "Анимация Алгоритма DFS" }
+            { type: "image", src: "media/algorithm.png", altEn: "DFS Traversal Animation", altRu: "Анимация алгоритма DFS" }
         ],
-        tech: ["HTML", "CSS", "JavaScript", "Bootstrap", "GitHub Pages", "Algorithm Visualization"],
+        tech: ["JavaScript", "HTML/CSS", "Algorithms", "GitHub Pages"],
         links: [
-            { type: "demo", url: "https://skyshmallow.github.io/algos_project/", textEn: "Live Demo", textRu: "Демо" },
-            { type: "presentation", url: "https://www.canva.com/design/DAGnKrfjVAM/YCGeO-OsgH0m1_y4LjEfcQ/edit?utm_content=DAGnKrfjVAM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", textEn: "Presentation", textRu: "Презентация" }
+            { type: "demo", url: PROTO + "skyshmallow.github.io/algos_project/", textEn: "Live Demo", textRu: "Демо" },
+            { type: "presentation", url: PROTO + "www.canva.com/design/DAGnKrfjVAM/YCGeO-OsgH0m1_y4LjEfcQ/edit?utm_content=DAGnKrfjVAM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", textEn: "Slides", textRu: "Презентация" }
         ]
     },
     {
         id: 13,
-        titleEn: "Fisherman App",
-        titleRu: "Приложение для Рыбака",
-        descEn: "Android application developed using Android Studio with light and dark themes, adjustable text size for accessibility, and voice search powered by Google Speech Services. Demonstrates Android UI design, activity lifecycle management, and voice-based interaction integration.",
-        descRu: "Android-приложение, разработанное в Android Studio со светлой и тёмной темами, настройкой размера текста для удобства пользователей и голосовым поиском с использованием Google Speech Services. Демонстрирует Android UI дизайн, управление жизненным циклом активностей и интеграцию голосового управления.",
+        featured: false,
+        category: "hardware",
+        badgeEn: "Mobile · Android",
+        badgeRu: "Мобильная разработка · Android",
+        titleEn: "Fisherman Android App",
+        titleRu: "Android-приложение Fisherman",
+        descEn: "Native Android app built in Java/XML featuring light/dark themes, accessible typography scaling, and Google Speech Services voice search.",
+        descRu: "Нативное Android-приложение на Java/XML со светлой и тёмной темами, масштабированием текста для доступности и голосовым поиском Google Speech Services.",
         media: [
-            { type: "image", src: "media/Fisherman.jpg", altEn: "Fisherman app", altRu: "Приложение для рыбака" },
-            { type: "youtube", url: "https://youtube.com/shorts/ySeRwMbyQSw", titleEn: "Fisherman App Demo", titleRu: "Демо приложения Fisherman" }
+            { type: "image", src: "media/Fisherman.jpg", altEn: "Fisherman app", altRu: "Приложение Fisherman" },
+            { type: "youtube", url: PROTO + "youtube.com/shorts/ySeRwMbyQSw", titleEn: "Fisherman App Demo", titleRu: "Демо приложения Fisherman" }
         ],
-        tech: ["Android Studio", "XML", "Java", "Google Speech Services", "Material Design", "Gradle"],
+        tech: ["Android Studio", "Java", "XML", "Google Speech Services", "Material Design"],
         links: [
-            { type: "github", url: "https://github.com/Skyshmallow/Fisherman", textEn: "GitHub", textRu: "GitHub" },
-            { type: "youtube", url: "https://youtube.com/shorts/ySeRwMbyQSw?si=3eVpu5sxlmrunGiD", textEn: "YouTube", textRu: "YouTube" }
+            { type: "github", url: PROTO + "github.com/Skyshmallow/Fisherman", textEn: "GitHub", textRu: "GitHub" },
+            { type: "youtube", url: PROTO + "youtube.com/shorts/ySeRwMbyQSw?si=3eVpu5sxlmrunGiD", textEn: "YouTube", textRu: "YouTube" }
+        ]
+    },
+    {
+        id: 8,
+        featured: false,
+        category: "automation",
+        badgeEn: "Web · Custom Analytics",
+        badgeRu: "Веб · Своя аналитика",
+        titleEn: "Portfolio & Custom Google Sheets Analytics",
+        titleRu: "Портфолио и кастомная аналитика в Google Sheets",
+        descEn: "Zero-framework bilingual portfolio powered by a hand-built Google Apps Script + Google Sheets telemetry pipeline tracking sessions, scroll depth, project impressions, search queries, and CV downloads.",
+        descRu: "Двуязычное портфолио без тяжёлых фреймворков с собственной телеметрией на Google Apps Script + Google Sheets: трекинг сессий, глубины скролла, просмотров проектов, поиска и скачиваний CV.",
+        media: [
+            { type: "image", src: "media/portfolio.png", altEn: "Portfolio and Analytics", altRu: "Портфолио и аналитика" }
+        ],
+        tech: ["JavaScript", "Google Apps Script", "Google Sheets API", "Google Forms", "Custom Telemetry"],
+        links: [
+            { type: "github", url: PROTO + "github.com/TheSuxarick/portfolio", textEn: "GitHub", textRu: "GitHub" }
         ]
     }
 ];
