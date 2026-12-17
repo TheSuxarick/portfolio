@@ -16,10 +16,13 @@ const projectsData = [
         descEn: "Operated and scaled 63+ production Python/Selenium RPA bots automating enterprise B2B and internal telecom workflows. Engineered versioned GitLab CI/CD v3 multi-server deployment pipelines, built Filebeat/ELK/Grafana observability with Telegram alerting for 20+ critical bots, developed procurement parsers (Samruk, 2GIS), and automated B2B eSIM workflows generating 6,000+ QR codes.",
         descRu: "Поддерживал и развивал 63+ продакшн Python/Selenium RPA-ботов для B2B и внутренних процессов телекома. Спроектировал версионируемый GitLab CI/CD v3 деплой на несколько серверов, внедрил мониторинг Filebeat/ELK/Grafana с алертами в Telegram для 20+ критичных ботов, разработал парсеры (Samruk, 2GIS) и автоматизировал B2B-генерацию 6,000+ eSIM QR-кодов.",
         metrics: [
-            { value: "63+", labelEn: "Prod Bots", labelRu: "Ботов в проде" },
-            { value: "20+", labelEn: "Monitored Critical", labelRu: "Под мониторингом" },
-            { value: "6,000+", labelEn: "B2B QR Codes", labelRu: "B2B QR-кодов" }
+            { value: "63+", labelEn: "Prod RPA Bots", labelRu: "Ботов в проде" },
+            { value: "20+", labelEn: "ELK / Grafana Alerts", labelRu: "Под мониторингом" },
+            { value: "6,000+", labelEn: "B2B eSIM QR Codes", labelRu: "B2B eSIM QR-кодов" },
+            { value: "CI/CD v3", labelEn: "Multi-Server Deploy", labelRu: "Мультисервер деплой" }
         ],
+        ndaNoteEn: "NDA · Enterprise Production Metrics",
+        ndaNoteRu: "NDA · Метрики продакшна",
         media: [],
         tech: ["Python", "Selenium", "Playwright", "GitLab CI/CD", "ELK / Filebeat", "Grafana", "Prometheus", "PostgreSQL", "Linux"],
         links: []
@@ -130,14 +133,13 @@ const projectsData = [
         titleRu: "ARIA — автономный 360° робот с речью и умным домом",
         descEn: "Hardware AI assistant built with a 3-person team for the SDU Senior Capstone (Exhibition Finalist) and Copernicus Berlin e.V. AI Initiative. Combines 360° mechanical tracking, real-time voice interaction, and smart-home device control (Xiaomi IoT).",
         descRu: "Аппаратный AI-ассистент, созданный командой из 3 человек для дипломного проекта SDU (финалист выставки) и инициативы Copernicus Berlin e.V. Сочетает 360°-отслеживание, голосовое взаимодействие в реальном времени и управление устройствами умного дома (Xiaomi IoT).",
-        metrics: [
-            { value: "360°", labelEn: "Vision Tracking", labelRu: "Отслеживание" },
-            { value: "IoT", labelEn: "Smart Home", labelRu: "Умный дом" },
-            { value: "Finalist", labelEn: "SDU Expo", labelRu: "Выставка SDU" }
+        media: [
+            { type: "youtube", url: PROTO + "www.youtube.com/watch?v=hxsG55GqyB8", titleEn: "ARIA Autonomous Robot Demo", titleRu: "Демонстрация робота ARIA" }
         ],
-        media: [],
         tech: ["Python", "Robotics", "Computer Vision", "Speech AI", "IoT", "Hardware Integration"],
-        links: []
+        links: [
+            { type: "youtube", url: PROTO + "www.youtube.com/watch?v=hxsG55GqyB8", textEn: "YouTube Demo", textRu: "Видео на YouTube" }
+        ]
     },
     {
         id: 103,
@@ -149,14 +151,15 @@ const projectsData = [
         titleRu: "Alchemy 2D — система комбинации элементов и заклинаний",
         descEn: "Interactive elemental combination and 2D spell-crafting project exploring combinatorial recipes, responsive UI states, and real-time mechanics. Live web prototype deployed at alchemy.kenuki.dev.",
         descRu: "Интерактивный проект по комбинированию элементов и созданию заклинаний с проработанным состоянием UI и игровыми механиками в реальном времени. Живой веб-прототип доступен на alchemy.kenuki.dev.",
-        metrics: [
-            { value: "2D", labelEn: "Spell Crafting", labelRu: "Крафт магии" },
-            { value: "Live", labelEn: "Web Prototype", labelRu: "Веб-прототип" }
+        media: [
+            { type: "youtube", url: PROTO + "youtu.be/qJCrieM-HLM", titleEn: "Alchemy 2D Gameplay Demo 1", titleRu: "Демо геймплея Alchemy 2D (1)" },
+            { type: "youtube", url: PROTO + "youtu.be/hEDmhiZf1qs", titleEn: "Alchemy 2D Gameplay Demo 2", titleRu: "Демо геймплея Alchemy 2D (2)" }
         ],
-        media: [],
-        tech: ["JavaScript", "Game Design", "Unity / C#", "Interactive UI"],
+        tech: ["Unity", "C#", "Game Design", "JavaScript", "Interactive UI"],
         links: [
-            { type: "demo", url: PROTO + "alchemy.kenuki.dev", textEn: "Live Demo", textRu: "Открыть демо" }
+            { type: "demo", url: PROTO + "alchemy.kenuki.dev", textEn: "Live Demo", textRu: "Открыть демо" },
+            { type: "youtube", url: PROTO + "youtu.be/qJCrieM-HLM", textEn: "Demo 1", textRu: "Видео 1" },
+            { type: "youtube", url: PROTO + "youtu.be/hEDmhiZf1qs", textEn: "Demo 2", textRu: "Видео 2" }
         ]
     },
     {

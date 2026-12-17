@@ -8,18 +8,24 @@ function getYouTubeId(url) {
     return (match && match[2].length === 11) ? match[2] : null;
 }
 
-function generateMetricsBanner(metrics, currentLang) {
+function generateMetricsBanner(metrics, currentLang, ndaNote) {
     if (!metrics || metrics.length === 0) return '';
     const items = metrics.map(m => {
         const label = currentLang === 'en' ? m.labelEn : m.labelRu;
         return `
-            <div class="metric-pill">
+            <div class="metric-cell">
                 <span class="metric-val">${m.value}</span>
                 <span class="metric-lbl">${label}</span>
             </div>
         `;
     }).join('');
-    return `<div class="project-metrics-banner">${items}</div>`;
+    const noteHTML = ndaNote ? `<div class="metrics-nda-bar"><i class="fas fa-shield-halved"></i><span>${ndaNote}</span></div>` : '';
+    return `
+        <div class="project-media metrics-panel">
+            ${noteHTML}
+            <div class="metrics-grid">${items}</div>
+        </div>
+    `;
 }
 
 function generateAudioBlock(items, currentLang) {
@@ -47,10 +53,10 @@ function generateMediaItem(item, currentLang) {
     }
     if (item.type === 'youtube') {
         const videoId = getYouTubeId(item.url);
-        if (videoId) {
-            return `<iframe src="https://www.youtube.com/embed/${videoId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
-        }
         const title = currentLang === 'en' ? (item.titleEn || 'Watch Video') : (item.titleRu || 'Смотреть видео');
+        if (videoId) {
+            return `<iframe src="https://www.youtube.com/embed/${videoId}" title="${title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`;
+        }
         return `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="video-fallback-link">${title}</a>`;
     }
     if (item.type === 'audio') {
@@ -59,9 +65,9 @@ function generateMediaItem(item, currentLang) {
     return '';
 }
 
-function generateCarousel(mediaItems, projectId, currentLang, metrics) {
+function generateCarousel(mediaItems, projectId, currentLang, metrics, ndaNote) {
     if (!mediaItems || mediaItems.length === 0) {
-        return generateMetricsBanner(metrics, currentLang);
+        return generateMetricsBanner(metrics, currentLang, ndaNote);
     }
 
     const allAudio = mediaItems.every(item => item.type === 'audio');
@@ -122,7 +128,8 @@ function generateCarousel(mediaItems, projectId, currentLang, metrics) {
 }
 
 function generateProjectCard(project, currentLang) {
-    const mediaHTML = generateCarousel(project.media || [], project.id, currentLang, project.metrics);
+    const ndaNote = currentLang === 'en' ? (project.ndaNoteEn || '') : (project.ndaNoteRu || '');
+    const mediaHTML = generateCarousel(project.media || [], project.id, currentLang, project.metrics, ndaNote);
     const badge = currentLang === 'en' ? (project.badgeEn || '') : (project.badgeRu || '');
     const title = currentLang === 'en' ? project.titleEn : project.titleRu;
     const description = currentLang === 'en' ? project.descEn : project.descRu;
@@ -144,7 +151,7 @@ function generateProjectCard(project, currentLang) {
         const icon = iconMap[link.type] || 'fas fa-link';
         const text = currentLang === 'en' ? (link.textEn || link.type) : (link.textRu || link.type);
         const isExternal = !link.url.startsWith('#');
-        return `<a href="${link.url}" class="project-link" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''}><i class="${icon}"></i> ${text}</a>`;
+        return `<a href="${link.url}" class="project-link-btn" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''}><i class="${icon}"></i> ${text}</a>`;
     }).join('');
 
     const hasMedia = project.media && project.media.length > 0;
